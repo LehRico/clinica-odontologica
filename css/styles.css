@@ -1,0 +1,723 @@
+/* ===== Fontes ===== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===== Variáveis de identidade visual =====
+   Paleta terrosa/editorial: fundo creme, tinta quase-preta,
+   destaque em terracota e um verde-oliva de apoio para status positivos. */
+:root {
+  --creme: #f5f0e6;
+  --creme-escuro: #e9e1d0;
+  --tinta: #2b2620;
+  --tinta-suave: #5c5548;
+  --terracota: #c1553d;
+  --terracota-escuro: #a3432e;
+  --oliva: #6b7a4f;
+  --oliva-escuro: #55613e;
+  --vinho: #8a2e2e;
+  --borda: #d8cdb8;
+  --branco: #fffdf9;
+
+  --fonte-titulo: 'Fraunces', serif;
+  --fonte-corpo: 'Inter', sans-serif;
+
+  --raio: 10px;
+  --sombra: 0 2px 10px rgba(43, 38, 32, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--creme);
+  color: var(--tinta);
+  font-family: var(--fonte-corpo);
+  line-height: 1.5;
+  /* Evita que qualquer elemento interno mais largo que a tela (ex: pódio)
+     crie rolagem horizontal, o que faria a barra fixa do topo "vazar"
+     e não acompanhar a largura real da viewport em mobile. */
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  color: var(--tinta);
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== Layout geral: sidebar fixa + conteúdo ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+  align-items: flex-start;
+}
+
+/* ===== Navegação lateral ===== */
+.lateral {
+  width: 220px;
+  flex-shrink: 0;
+  background-color: var(--tinta);
+  color: var(--creme);
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.lateral .marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+.marca-destaque {
+  color: var(--terracota);
+}
+
+.emblema {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nav a {
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--creme-escuro);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav a:hover {
+  background-color: rgba(245, 240, 230, 0.1);
+  color: var(--branco);
+}
+
+.nav a.ativo {
+  background-color: var(--terracota);
+  color: var(--branco);
+}
+
+/* ===== Layout principal ===== */
+main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.cabecalho-pagina {
+  margin-bottom: 1.75rem;
+}
+
+.cabecalho-pagina p {
+  color: var(--tinta-suave);
+  margin-top: 0.35rem;
+}
+
+/* ===== Cards genéricos ===== */
+.cartao {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+}
+
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card-metrica {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.25rem 1.4rem;
+  border-left: 4px solid var(--terracota);
+}
+
+.card-metrica.oliva { border-left-color: var(--oliva); }
+.card-metrica.vinho { border-left-color: var(--vinho); }
+
+.card-metrica .rotulo {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tinta-suave);
+  margin-bottom: 0.4rem;
+}
+
+.card-metrica .valor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.9rem;
+  color: var(--tinta);
+}
+
+/* ===== Chips de filtro (especialidade no dashboard) ===== */
+.chips {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.chip {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background-color: var(--branco);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--tinta-suave);
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--terracota);
+  color: var(--tinta);
+}
+
+.chip.selecionado {
+  background-color: var(--terracota);
+  border-color: var(--terracota);
+  color: var(--branco);
+}
+
+/* ===== Seções com título ===== */
+.secao {
+  margin-bottom: 2.2rem;
+}
+
+.secao h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.9rem;
+}
+
+/* ===== Pódio do ranking de pacientes (top 3) ===== */
+.podio {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 0 0;
+}
+
+.podio-coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  cursor: default;
+  transition: transform 0.2s ease;
+}
+
+/* Ao passar o mouse, a coluna "vem para frente": aumenta e ganha sombra,
+   dando a sensação de se aproximar da tela. */
+.podio-coluna:hover {
+  transform: scale(1.08);
+  z-index: 1;
+}
+
+.podio-coluna:hover .podio-bloco {
+  box-shadow: 0 12px 24px rgba(43, 38, 32, 0.25);
+}
+
+.podio-nome {
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: center;
+  margin-bottom: 0.3rem;
+  color: var(--tinta);
+}
+
+.podio-contagem {
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+  margin-bottom: 0.6rem;
+}
+
+.podio-bloco {
+  width: 100%;
+  border-radius: var(--raio) var(--raio) 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 0.6rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--branco);
+  transition: box-shadow 0.2s ease;
+}
+
+/* 1º lugar: coluna central, mais alta, cor de destaque terracota */
+.podio-coluna.lugar-1 { order: 2; }
+.podio-coluna.lugar-1 .podio-bloco {
+  height: 130px;
+  background-color: var(--terracota);
+}
+
+/* 2º lugar: à esquerda, altura intermediária, tom oliva */
+.podio-coluna.lugar-2 { order: 1; }
+.podio-coluna.lugar-2 .podio-bloco {
+  height: 95px;
+  background-color: var(--oliva);
+}
+
+/* 3º lugar: à direita, mais baixa, tom neutro escuro */
+.podio-coluna.lugar-3 { order: 3; }
+.podio-coluna.lugar-3 .podio-bloco {
+  height: 65px;
+  background-color: var(--tinta-suave);
+}
+
+/* ===== Tabelas ===== */
+.tabela-wrap {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  /* Quando a tabela é mais larga que a tela (ex: Consultas em mobile, com
+     várias colunas + botões de ação), rola horizontalmente só dentro
+     deste contêiner, em vez de empurrar a página inteira para o lado.
+     max-width força o contêiner a nunca ultrapassar a largura do pai,
+     mesmo que a <table> interna seja mais larga (senão overflow-x sozinho
+     não impede o contêiner de tentar crescer com o conteúdo). */
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: var(--creme-escuro);
+}
+
+th, td {
+  text-align: left;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.92rem;
+}
+
+th {
+  color: var(--tinta);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+tbody tr {
+  border-top: 1px solid var(--borda);
+}
+
+tbody tr:hover {
+  background-color: rgba(193, 85, 61, 0.05);
+}
+
+.mensagem-vazia {
+  padding: 2rem;
+  text-align: center;
+  color: var(--tinta-suave);
+}
+
+/* ===== Badges de status ===== */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge.ativo { background-color: rgba(107, 122, 79, 0.15); color: var(--oliva-escuro); }
+.badge.inativo { background-color: rgba(140, 130, 110, 0.15); color: var(--tinta-suave); }
+.badge.agendada { background-color: rgba(193, 85, 61, 0.15); color: var(--terracota-escuro); }
+.badge.realizada { background-color: rgba(107, 122, 79, 0.15); color: var(--oliva-escuro); }
+.badge.cancelada { background-color: rgba(138, 46, 46, 0.15); color: var(--vinho); }
+
+/* ===== Botões ===== */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--raio);
+  border: none;
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao-primario {
+  background-color: var(--terracota);
+  color: var(--branco);
+}
+
+.botao-primario:hover {
+  background-color: var(--terracota-escuro);
+}
+
+.botao-secundario {
+  background-color: var(--creme-escuro);
+  color: var(--tinta);
+}
+
+.botao-secundario:hover {
+  background-color: var(--borda);
+}
+
+.botao-perigo {
+  background-color: transparent;
+  color: var(--vinho);
+  border: 1px solid var(--vinho);
+}
+
+.botao-perigo:hover {
+  background-color: rgba(138, 46, 46, 0.08);
+}
+
+.botao-sucesso {
+  background-color: transparent;
+  color: var(--oliva-escuro);
+  border: 1px solid var(--oliva);
+}
+
+.botao-sucesso:hover {
+  background-color: rgba(107, 122, 79, 0.08);
+}
+
+.botao-pequeno {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.botao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Botões de ação de consulta desabilitados (status realizada/cancelada)
+   ficam todos com a mesma borda/cor vinho, independente da ação original. */
+.botao-sucesso:disabled,
+.botao-perigo:disabled {
+  color: var(--vinho);
+  border-color: var(--vinho);
+  background-color: transparent;
+}
+
+.acoes-tabela {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.acoes-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ===== Busca e paginação ===== */
+.campo-busca {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  font-family: var(--fonte-corpo);
+  font-size: 0.9rem;
+  background-color: var(--branco);
+}
+
+.campo-busca:focus {
+  outline: 2px solid var(--terracota);
+  outline-offset: 1px;
+}
+
+.campo-filtro {
+  padding: 0.6rem 1rem;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  font-family: var(--fonte-corpo);
+  font-size: 0.9rem;
+  background-color: var(--branco);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.campo-filtro:focus {
+  outline: 2px solid var(--terracota);
+  outline-offset: 1px;
+}
+
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 0;
+}
+
+.paginacao span {
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+/* ===== Formulários / Modal ===== */
+.sobreposicao {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(43, 38, 32, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.modal {
+  background-color: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: 0 10px 40px rgba(43, 38, 32, 0.25);
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin-bottom: 1.2rem;
+}
+
+.campo {
+  margin-bottom: 1.1rem;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--tinta-suave);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  font-family: var(--fonte-corpo);
+  font-size: 0.92rem;
+  background-color: var(--creme);
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: 2px solid var(--terracota);
+  outline-offset: 1px;
+}
+
+.erro-campo {
+  color: var(--vinho);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  display: none;
+}
+
+.erro-campo.visivel {
+  display: block;
+}
+
+.acoes-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+/* ===== Lista de procedimentos no form de consulta ===== */
+.lista-procedimentos {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  margin-bottom: 0.6rem;
+}
+
+.item-procedimento {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.9rem;
+}
+
+.item-procedimento:last-child {
+  border-bottom: none;
+}
+
+.item-procedimento button {
+  background: none;
+  border: none;
+  color: var(--vinho);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.linha-adicionar-procedimento {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.linha-adicionar-procedimento input {
+  flex: 1;
+}
+
+/* ===== Estado de carregamento ===== */
+.carregando {
+  padding: 2rem;
+  text-align: center;
+  color: var(--tinta-suave);
+  font-style: italic;
+}
+
+/* ===== Barra superior mobile (logo + botão hambúrguer) =====
+   Fica escondida em telas largas; some a sidebar fixa entra no lugar. */
+.topo-mobile {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--tinta);
+  color: var(--creme);
+  padding: 1rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.topo-mobile .marca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+}
+
+.topo-mobile .emblema {
+  width: 28px;
+  height: 28px;
+}
+
+.botao-hamburguer {
+  background: none;
+  border: none;
+  color: var(--creme);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Escurece o restante da tela quando o menu drawer está aberto. */
+.sobreposicao-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(43, 38, 32, 0.5);
+  z-index: 45;
+}
+
+.sobreposicao-menu.aberto {
+  display: block;
+}
+
+/* ===== Responsivo: sidebar vira menu lateral deslizante (drawer) ===== */
+@media (max-width: 800px) {
+  .topo-mobile {
+    display: flex;
+  }
+
+  .app {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 240px;
+    max-width: 80vw;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .lateral.aberto {
+    transform: translateX(0);
+  }
+
+  main { padding: 1.25rem; }
+  th, td { padding: 0.6rem 0.7rem; font-size: 0.85rem; }
+
+  /* Pódio: 3 colunas de 160px lado a lado estouram a largura de uma tela de
+     celular. Em telas pequenas, encolhe a coluna e deixa quebrar em duas
+     linhas se necessário (1º lugar sozinho em cima, 2º/3º embaixo). */
+  .podio {
+    flex-wrap: wrap;
+  }
+
+  .podio-coluna {
+    width: 110px;
+  }
+}

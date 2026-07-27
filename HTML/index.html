@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Smile&amp;Base</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <!-- Barra superior visível só em telas pequenas, com botão para abrir o menu -->
+  <header class="topo-mobile">
+    <div class="marca">
+      <svg class="emblema" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="#5c1f1f" stroke="#c9a13b" stroke-width="3"/>
+        <circle cx="50" cy="50" r="38" fill="#4a1818"/>
+        <line x1="50" y1="18" x2="50" y2="84" stroke="#c9a13b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="50" cy="16" r="5" fill="#c9a13b"/>
+        <path d="M50 30 C36 36, 36 46, 50 50 C64 54, 64 64, 50 70 C38 75, 38 80, 46 82" fill="none" stroke="#c9a13b" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M50 30 C58 24, 66 26, 68 33 C69 37, 66 40, 62 38" fill="none" stroke="#c9a13b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="66" cy="31" r="1.6" fill="#4a1818"/>
+      </svg>
+      <span class="marca-texto">Smile<span class="marca-destaque">&amp;</span>Base</span>
+    </div>
+    <button type="button" class="botao-hamburguer" id="btn-abrir-menu" aria-label="Abrir menu">&#9776;</button>
+  </header>
+
+  <!-- Escurece a tela quando o menu lateral está aberto em mobile; clicar aqui fecha o menu -->
+  <div class="sobreposicao-menu" id="overlay-menu"></div>
+
+  <div class="app">
+    <!-- Navegação lateral, repetida em todas as páginas -->
+    <aside class="lateral" id="menu-lateral">
+      <div class="marca">
+      <svg class="emblema" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="#5c1f1f" stroke="#c9a13b" stroke-width="3"/>
+        <circle cx="50" cy="50" r="38" fill="#4a1818"/>
+        <line x1="50" y1="18" x2="50" y2="84" stroke="#c9a13b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="50" cy="16" r="5" fill="#c9a13b"/>
+        <path d="M50 30 C36 36, 36 46, 50 50 C64 54, 64 64, 50 70 C38 75, 38 80, 46 82" fill="none" stroke="#c9a13b" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M50 30 C58 24, 66 26, 68 33 C69 37, 66 40, 62 38" fill="none" stroke="#c9a13b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="66" cy="31" r="1.6" fill="#4a1818"/>
+      </svg>
+      <span class="marca-texto">Smile<span class="marca-destaque">&amp;</span>Base</span>
+    </div>
+      <nav class="nav">
+        <a href="index.html" class="ativo">Dashboard</a>
+        <a href="pacientes.html">Pacientes</a>
+        <a href="dentistas.html">Dentistas</a>
+        <a href="consultas.html">Consultas</a>
+      </nav>
+    </aside>
+
+  <main>
+    <div class="cabecalho-pagina">
+      <h1>Painel geral</h1>
+      <p>Visão consolidada de consultas, faturamento e desempenho da clínica.</p>
+    </div>
+
+    <!-- Estado de carregamento / erro exibido enquanto os dados são buscados -->
+    <div id="estado-dashboard"></div>
+
+    <!-- Cards de contagem por status: sempre mostram o total geral, não são afetados pelo filtro abaixo -->
+    <div class="secao">
+      <h2>Consultas por status</h2>
+      <div class="grade-cards" id="cards-status">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+
+    <!-- Filtro por especialidade: chips clicáveis. Afeta só as seções abaixo dele. -->
+    <div class="secao">
+      <h2>Filtrar por especialidade</h2>
+      <div class="chips" id="chips-especialidade">
+        <!-- Chips gerados via JS: "Todas" + as 4 especialidades -->
+      </div>
+    </div>
+
+    <!-- Faturamento total e taxa de cancelamento -->
+    <div class="secao">
+      <h2>Indicadores financeiros</h2>
+      <div class="grade-cards" id="cards-financeiro">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+
+    <!-- Faturamento detalhado por dentista -->
+    <div class="secao">
+      <h2>Faturamento por dentista</h2>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dentista</th>
+              <th>Especialidade</th>
+              <th>Faturamento</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-faturamento-dentista">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Ranking de pacientes com mais consultas realizadas -->
+    <div class="secao">
+      <h2>Ranking de pacientes</h2>
+
+      <!-- Pódio com os 3 pacientes com mais consultas realizadas -->
+      <div class="podio" id="podio-pacientes">
+        <!-- Preenchido via JS: colunas do 2º, 1º e 3º lugar (nessa ordem visual) -->
+      </div>
+
+      <!-- Lista simples do 4º lugar em diante -->
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Posição</th>
+              <th>Paciente</th>
+              <th>Consultas realizadas</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-ranking-pacientes">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Ranking dos procedimentos mais realizados -->
+    <div class="secao">
+      <h2>Procedimentos mais realizados</h2>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Procedimento</th>
+              <th>Ocorrências</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-ranking-procedimentos">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <!-- SweetAlert2: usado para todos os alertas/confirmações/feedback do sistema -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "clinica-odontologica",
+  "version": "1.0.0",
+  "description": "Sistema de gestao para clinica odontologica - HTML, CSS, JS puro + JSON Server",
+  "scripts": {
+    "start": "json-server --watch JSON/db.json --port 3000"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}
